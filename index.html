@@ -116,6 +116,7 @@ footer{text-align:center;padding:30px;color:var(--mute);font-size:.85rem}
     <div class="row" style="justify-content:flex-start;margin-top:12px">
       <button class="btn sm primary" id="rec">Record sample</button>
       <button class="btn sm" id="dl">Copy samples</button>
+      <button class="btn sm primary" id="dlf">Download samples file</button>
       <button class="btn sm" id="reset">Delete my samples</button>
     </div>
     <textarea id="exp" rows="3" readonly style="display:none;margin-top:10px" aria-label="Samples text"></textarea>
@@ -311,6 +312,7 @@ $("rec").onclick=()=>{
 };
 $("reset").onclick=()=>{if(confirm("Delete all recorded samples from this device?")){SENTENCES.forEach(s=>samples[s.id]=[]);save();renderModel()}};
 $("dl").onclick=async()=>{const j=JSON.stringify(samples);const t=$("exp");t.value=j;t.style.display="block";try{await navigator.clipboard.writeText(j);setStatus("Samples copied. Paste them into GitHub.")}catch(e){t.focus();t.select();setStatus("Press and hold the box below, then tap Copy.")}};
+$("dlf").onclick=()=>{try{const j=JSON.stringify(samples);const u=URL.createObjectURL(new Blob([j],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="samples.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);setStatus("samples.json downloaded ("+Math.round(j.length/1024)+" KB). Upload it to GitHub.")}catch(e){setStatus("Download failed. Try again.")}};
 $("strict").oninput=e=>{$("sv").textContent=(+e.target.value).toFixed(2)};
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
 window.addEventListener("pagehide",stopCamera);
